@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Portal - Main Menu</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; line-height: 1.6; }
+        ul { list-style-type: none; padding: 0; }
+        li { margin: 10px 0; }
+        a { text-decoration: none; color: #0066cc; font-weight: bold; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>Library Portal - Servlet Lab Menu</h1>
+    <p>Select a module to test:</p>
+    <ul>
+        <li>1. <a href="/hello">HelloServlet (/hello)</a> | <a href="/hi">Alias (/hi)</a> — Context &amp; Init Params</li>
+        <li>2. <a href="/life">LifeCycleServlet (/life)</a> — init() &amp; Hit Counter</li>
+        <li>3. <a href="/info?name=Student">InfoServlet (/info)</a> — Request Headers &amp; Metadata</li>
+        <li>4. <a href="/greet">GreetServlet (/greet)</a> — @WebInitParam Demo</li>
+        <li>5. <a href="/login.html">Login Form (/login.html)</a> — RequestDispatcher Forward</li>
+        <li>6. <a href="/register.html">Registration Form (/register.html)</a> — Multi-input POST</li>
+        <li>7. <a href="/cookie">Cookie Manager (/cookie)</a> — Create, Read &amp; Delete Cookies</li>
+        <li>8. <a href="/random">Test Custom 404 Error Page (/random)</a></li>
+    </ul>
+</body>
+</html>
