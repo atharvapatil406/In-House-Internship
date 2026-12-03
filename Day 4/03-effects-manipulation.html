@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>jQuery Effects &amp; HTML Manipulation</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="nav-back">&larr; Back to Hub</a>
+
+        <h2>3.2 Hide, Show and Toggle</h2>
+        <div class="box-demo">
+            <h3 id="heading">Welcome to jQuery Effects</h3>
+            <button id="hide">Hide</button>
+            <button id="show">Show</button>
+            <button id="toggle">Toggle</button>
+        </div>
+
+        <h2 style="margin-top: 25px;">3.3 Sliding Effect</h2>
+        <div class="box-demo">
+            <button id="btnSlide">Show / Hide Details</button>
+            <div id="content" style="margin-top: 10px; padding: 10px; background: #e2e8f0; border-radius: 5px;">
+                <h3>Internship Training</h3>
+                <p>Learning jQuery with practical examples.</p>
+            </div>
+        </div>
+
+        <h2 style="margin-top: 25px;">3.4 Custom Animation</h2>
+        <div class="box-demo" style="height: 220px;">
+            <button id="move">Move Box</button>
+            <div id="box" style="background: orange; width: 100px; height: 100px; position: relative; margin-top: 10px;"></div>
+        </div>
+
+        <h2 style="margin-top: 25px;">3.6 Add and Remove List Items</h2>
+        <div class="box-demo">
+            <h3>My Shopping List</h3>
+            <ul id="list">
+                <li>Notebook</li>
+                <li>Pen</li>
+            </ul>
+            <button id="add">Add Item</button>
+            <button id="remove" class="danger">Remove Item</button>
+        </div>
+    </div>
+
+    <script>
+        $(function() {
+            // Hide, show, toggle
+            $("#hide").click(function() {
+                $("#heading").hide(1000);
+            });
+            $("#show").click(function() {
+                $("#heading").show(1000);
+            });
+            $("#toggle").click(function() {
+                $("#heading").toggle(1000);
+            });
+
+            // Sliding effect
+            $("#btnSlide").click(function() {
+                $("#content").slideToggle(1000);
+            });
+
+            // Custom animation
+            $("#move").click(function() {
+                $("#box").animate({
+                    left: "200px",
+                    width: "150px",
+                    height: "150px"
+                }, 1000);
+            });
+
+            // Add and remove list items
+            $("#add").click(function() {
+                $("#list").append("<li>Pencil</li>");
+            });
+            $("#remove").click(function() {
+                $("#list li:last").remove();
+            });
+        });
+    </script>
+</body>
+</html>

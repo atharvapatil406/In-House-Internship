@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        #studentList {
+            list-style: none;
+            padding: 0;
+        }
+        #studentList li {
+            padding: 12px 15px;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            margin: 8px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #message {
+            font-weight: bold;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="nav-back">&larr; Back to Hub</a>
+        <h2>Student Management Dashboard</h2>
+
+        <form id="studentForm">
+            <input type="text" id="name" placeholder="Student Name">
+            <input type="text" id="email" placeholder="Student Email">
+            <button type="submit">Add Student</button>
+        </form>
+
+        <p id="message"></p>
+
+        <button id="toggle" style="background-color: #475569;">Show / Hide Students</button>
+
+        <h3 style="margin-top: 20px;">Student Records</h3>
+        <ul id="studentList"></ul>
+    </div>
+
+    <script>
+        $(function() {
+            // Form validation and student addition
+            $("#studentForm").submit(function(e) {
+                e.preventDefault();
+
+                let name = $("#name").val().trim();
+                let email = $("#email").val().trim();
+                let pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                if (name === "" || !pattern.test(email)) {
+                    $("#message").css("color", "#dc2626")
+                                 .text("Enter valid student details");
+                    return;
+                }
+
+                // Create elements safely using text()
+                let item = $("<li>");
+                $("<span>").text(name + " (" + email + ")").appendTo(item);
+                $("<button>")
+                    .text("Delete")
+                    .addClass("delete")
+                    .appendTo(item);
+
+                $("#studentList").append(item);
+                $("#message").css("color", "#16a34a")
+                             .text("Student added successfully!");
+                $("#studentForm")[0].reset();
+            });
+
+            // Event delegation handles dynamically added Delete buttons
+            $("#studentList").on("click", ".delete", function() {
+                $(this).closest("li").fadeOut(500, function() {
+                    $(this).remove();
+                });
+            });
+
+            // Hide and show student records
+            $("#toggle").click(function() {
+                $("#studentList").slideToggle(500);
+            });
+        });
+    </script>
+</body>
+</html>

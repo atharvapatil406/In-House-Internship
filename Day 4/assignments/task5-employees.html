@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task 5: Employee Directory</title>
+    <link rel="stylesheet" href="../style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <a href="../index.html" class="nav-back">&larr; Back to Hub</a>
+        <h2>Practical Task 5: Fetch Employee Details (REST API)</h2>
+        <button id="fetchEmployees">Load Employees</button>
+        <div id="employeeGrid" class="grid"></div>
+    </div>
+
+    <script>
+        $(function() {
+            $("#fetchEmployees").click(function() {
+                $("#employeeGrid").html("<p>Loading employees...</p>");
+                $.ajax({
+                    url: "https://jsonplaceholder.typicode.com/users",
+                    method: "GET",
+                    dataType: "json",
+                    success: function(users) {
+                        $("#employeeGrid").empty();
+                        users.forEach(function(emp) {
+                            let card = $("<div>").addClass("card");
+                            $("<h3>").text(emp.name).appendTo(card);
+                            $("<p>").text("Email: " + emp.email).appendTo(card);
+                            $("<p>").text("Company: " + emp.company.name).appendTo(card);
+                            $("<p>").text("City: " + emp.address.city).appendTo(card);
+                            $("#employeeGrid").append(card);
+                        });
+                    },
+                    error: function() {
+                        $("#employeeGrid").html("<p style='color:red;'>Failed to fetch employee data.</p>");
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

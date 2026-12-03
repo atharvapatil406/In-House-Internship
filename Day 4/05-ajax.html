@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AJAX Example</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="nav-back">&larr; Back to Hub</a>
+        <h2>AJAX Data Loading</h2>
+        <button id="load">Load Data ($.get)</button>
+        <button id="loadAjax">Load Data ($.ajax)</button>
+        <div id="result" class="box-demo" style="margin-top: 15px;">Click a button to load user data...</div>
+    </div>
+
+    <script>
+        $(function() {
+            // 5.4 Fetch data using $.get()
+            $("#load").click(function() {
+                $.get(
+                    "https://jsonplaceholder.typicode.com/users/1",
+                    function(data) {
+                        $("#result").empty();
+                        $("#result").append(
+                            $("<h3>").text(data.name),
+                            $("<p>").text("Email: " + data.email)
+                        );
+                    }
+                ).fail(function() {
+                    $("#result").text("Unable to load data.");
+                });
+            });
+
+            // 5.5 Fetch data using $.ajax()
+            $("#loadAjax").click(function() {
+                $.ajax({
+                    url: "https://jsonplaceholder.typicode.com/users/2",
+                    method: "GET",
+                    dataType: "json",
+                    success: function(response) {
+                        $("#result").empty().append(
+                            $("<h3>").text(response.name),
+                            $("<p>").text("Email: " + response.email),
+                            $("<p>").text("Company: " + response.company.name)
+                        );
+                    },
+                    error: function() {
+                        $("#result").text("Error loading data");
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

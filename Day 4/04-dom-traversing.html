@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM Traversing</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="nav-back">&larr; Back to Hub</a>
+
+        <div id="student" class="box-demo">
+            <h2>Student List</h2>
+            <ul>
+                <li>Rahul</li>
+                <li id="second">Priya</li>
+                <li>Amit</li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 15px;">
+            <button id="parent">Find Parent</button>
+            <button id="siblings">Find Siblings</button>
+            <button id="children">Find Children</button>
+        </div>
+    </div>
+
+    <script>
+        $(function() {
+            $("#parent").click(function() {
+                $("#second").parent().css("border", "2px solid red");
+            });
+
+            $("#siblings").click(function() {
+                $("#second").siblings().css("color", "blue");
+            });
+
+            $("#children").click(function() {
+                $("#student").children("h2").css("color", "green");
+            });
+        });
+    </script>
+</body>
+</html>

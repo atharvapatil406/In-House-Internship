@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task 7: Product Listing</title>
+    <link rel="stylesheet" href="../style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <a href="../index.html" class="nav-back">&larr; Back to Hub</a>
+        <h2>Practical Task 7: Dynamic Product Listing</h2>
+        <button id="loadProducts">Load Products via AJAX</button>
+        <div id="productGrid" class="grid"></div>
+    </div>
+
+    <script>
+        $(function() {
+            $("#loadProducts").click(function() {
+                $("#productGrid").html("<p>Fetching catalog...</p>");
+                $.getJSON("https://jsonplaceholder.typicode.com/posts?_limit=6", function(items) {
+                    $("#productGrid").empty();
+                    items.forEach(function(item) {
+                        let card = $("<div>").addClass("card");
+                        $("<h3>").text("Product #" + item.id + ": " + item.title.substring(0, 24) + "...").appendTo(card);
+                        $("<p>").text(item.body.substring(0, 85) + "...").appendTo(card);
+                        $("<p>").css({ "font-weight": "bold", "color": "#16a34a", "margin-top": "8px" })
+                                .text("$" + (item.id * 19 + 9) + ".99").appendTo(card);
+                        $("#productGrid").append(card);
+                    });
+                }).fail(function() {
+                    $("#productGrid").html("<p style='color:red;'>Could not load products.</p>");
+                });
+            });
+        });
+    </script>
+</body>
+</html>

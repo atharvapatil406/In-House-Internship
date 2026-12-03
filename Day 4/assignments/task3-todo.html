@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task 3: Dynamic To-Do List</title>
+    <link rel="stylesheet" href="../style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        #todoList { list-style: none; padding: 0; }
+        #todoList li {
+            padding: 10px 14px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../index.html" class="nav-back">&larr; Back to Hub</a>
+        <h2>Practical Task 3: Dynamic To-Do List</h2>
+
+        <form id="todoForm">
+            <input type="text" id="taskInput" placeholder="Enter a new task...">
+            <button type="submit">Add Task</button>
+        </form>
+
+        <ul id="todoList">
+            <li>
+                <span>Complete jQuery Day 4 Lab</span>
+                <button class="delete">Delete</button>
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        $(function() {
+            $("#todoForm").submit(function(e) {
+                e.preventDefault();
+                let task = $("#taskInput").val().trim();
+                if (task === "") return;
+
+                let li = $("<li>");
+                $("<span>").text(task).appendTo(li);
+                $("<button>").text("Delete").addClass("delete").appendTo(li);
+
+                $("#todoList").append(li);
+                $("#taskInput").val("").focus();
+            });
+
+            $("#todoList").on("click", ".delete", function() {
+                $(this).closest("li").fadeOut(300, function() {
+                    $(this).remove();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

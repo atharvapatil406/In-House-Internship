@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task 2: Image Gallery</title>
+    <link rel="stylesheet" href="../style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        .gallery-stage {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .gallery-stage img {
+            width: 100%;
+            max-width: 600px;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+        }
+        .caption-box {
+            background: #e2e8f0;
+            padding: 10px;
+            max-width: 600px;
+            margin: 10px auto;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../index.html" class="nav-back">&larr; Back to Hub</a>
+        <h2>Practical Task 2: Image Gallery (Fade &amp; Slide)</h2>
+
+        <div class="gallery-stage">
+            <img id="mainImage" src="https://picsum.photos/id/1015/600/320" alt="Gallery Image">
+            <div id="caption" class="caption-box">Mountain River Landscape</div>
+        </div>
+
+        <div style="text-align: center;">
+            <button id="prevBtn">Previous</button>
+            <button id="nextBtn">Next</button>
+            <button id="toggleCaption" style="background-color: #475569;">Slide Caption</button>
+        </div>
+    </div>
+
+    <script>
+        $(function() {
+            const images = [
+                { src: "https://picsum.photos/id/1015/600/320", title: "Mountain River Landscape" },
+                { src: "https://picsum.photos/id/1018/600/320", title: "Green Highland Valley" },
+                { src: "https://picsum.photos/id/1025/600/320", title: "Pug Wrapped in Blanket" },
+                { src: "https://picsum.photos/id/1039/600/320", title: "Forest Waterfall" }
+            ];
+            let currentIndex = 0;
+
+            function showSlide(index) {
+                $("#mainImage").fadeOut(300, function() {
+                    $(this).attr("src", images[index].src).fadeIn(300);
+                });
+                $("#caption").text(images[index].title);
+            }
+
+            $("#nextBtn").click(function() {
+                currentIndex = (currentIndex + 1) % images.length;
+                showSlide(currentIndex);
+            });
+
+            $("#prevBtn").click(function() {
+                currentIndex = (currentIndex - 1 + images.length) % images.length;
+                showSlide(currentIndex);
+            });
+
+            $("#toggleCaption").click(function() {
+                $("#caption").slideToggle(400);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>jQuery Selectors &amp; Events</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="nav-back">&larr; Back to Hub</a>
+        
+        <h2>Example 2.2: ID and Class Selectors</h2>
+        <div class="box-demo">
+            <h2 id="heading">Hello Students</h2>
+            <p class="info">Welcome to Internship</p>
+            <button id="btn1">Change Heading</button>
+            <button id="btn2">Change Paragraph</button>
+        </div>
+
+        <h2 style="margin-top: 25px;">Example 2.4: Mouse and Keyboard Events</h2>
+        <div class="box-demo">
+            <h2 id="msg">Move your mouse here</h2>
+            <input type="text" id="name" placeholder="Enter your name">
+            <p id="result" style="font-weight: bold; color: #2563eb;"></p>
+        </div>
+    </div>
+
+    <script>
+        $(function() {
+            // Selectors example
+            $("#btn1").click(function() {
+                $("#heading").text("Learning jQuery");
+            });
+
+            $("#btn2").click(function() {
+                $(".info").css("color", "blue");
+            });
+
+            // Mouse & Keyboard events example
+            $("#msg").mouseenter(function() {
+                $(this).css("color", "red");
+            });
+
+            $("#msg").mouseleave(function() {
+                $(this).css("color", "black");
+            });
+
+            $("#name").keyup(function() {
+                $("#result").text($(this).val());
+            });
+        });
+    </script>
+</body>
+</html>
