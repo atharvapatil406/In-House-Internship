@@ -1,0 +1,2 @@
+Copy your downloaded mysql-connector-j-9.x.x.jar file into this 'lib' folder.
+VS Code is pre-configured via .vscode/settings.json to automatically load any .jar placed here.
