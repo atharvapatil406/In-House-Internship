@@ -1,0 +1,5 @@
+Copy these 4 JAR files into WebContent/WEB-INF/lib/ to run directly from TomcatLauncher.java:
+1. mysql-connector-j-26.10.0.jar (your existing MySQL driver)
+2. tomcat-embed-core-9.0.89.jar (from Maven Central: org.apache.tomcat.embed / tomcat-embed-core)
+3. tomcat-embed-jasper-9.0.89.jar (from Maven Central: org.apache.tomcat.embed / tomcat-embed-jasper)
+4. jstl-1.2.jar (from Maven Central: javax.servlet / jstl)
